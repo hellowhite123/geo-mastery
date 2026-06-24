@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upwork Profile — GEO Specialist</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f4f1; color: #2C2C2A; line-height: 1.7;
+    max-width: 780px; margin: 0 auto; padding: 24px 16px 60px;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #6b6b66; margin-bottom: 24px; }
+
+  .template-card {
+    background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .copy-block {
+    background: #fafaf7; border: 1px solid #e8e8e3; border-radius: 8px;
+    padding: 14px; font-size: 13px; white-space: pre-wrap; line-height: 1.7;
+    margin-bottom: 8px; position: relative;
+  }
+  .tips { font-size: 12px; color: #534AB7; background: #EEEDFE; padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+  button.copy-btn {
+    position: absolute; top: 10px; right: 10px; font-size: 11px;
+    padding: 3px 10px; border-radius: 4px; border: 1px solid #d3d1c7;
+    background: #fff; cursor: pointer; opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .copy-block:hover .copy-btn { opacity: 1; }
+  .copy-btn.copied { background: #EAF3DE; color: #3B6D11; border-color: #97C459; }
+  .service-row {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+    border-bottom: 0.5px solid #f0f0eb;
+  }
+  .service-row:last-child { border-bottom: none; }
+  .service-title { font-weight: 600; font-size: 14px; min-width: 180px; }
+  .service-detail { font-size: 13px; color: #6b6b66; }
+</style>
+</head>
+<body>
+
+<h1>Upwork Profile 模板</h1>
+<p class="subtitle">GEO &amp; AI Search Visibility Specialist · 可一键复制使用</p>
+
+<!-- Title -->
+<div class="template-card">
+  <div class="label">Professional Title</div>
+  <div class="copy-block" id="title-block">
+    AI Search Optimization (GEO) Specialist | Make Your Brand Visible in ChatGPT &amp; Perplexity
+    <button class="copy-btn" onclick="copyText('title-block',this)">Copy</button>
+  </div>
+  <div class="tips">Title 是买家第一眼看到的，必须包含核心关键词 + 利益点</div>
+</div>
+
+<!-- Overview -->
+<div class="template-card">
+  <div class="label">Profile Overview</div>
+  <div class="copy-block" id="overview-block" style="line-height:1.8">
+Your customers are asking AI "What's the best [product]?" — and your brand isn't showing up.
+That's where I come in.
+
+I help e-commerce brands and businesses get cited by AI search engines (ChatGPT, Perplexity, Google AI Overviews) so their products appear in AI-generated recommendations instead of competitors'.
+
+What makes me different:
+→ I don't just "write content" — I build data-driven GEO strategies backed by automated tracking tools
+→ I use Python to analyze competitor AI visibility at scale, not guesswork
+→ I deliver actionable reports with Schema code, content templates, and measurable benchmarks
+
+Services I offer:
+- GEO Visibility Audit — find out how your brand performs in AI search
+- Product Page GEO Optimization — rewrite content so AI recommends your products
+- Monthly AI Visibility Tracking — watch your ranking change over time
+- Competitor GEO Analysis — see who's beating you in AI search and why
+
+Let's make your brand the one AI recommends. Message me for a free quick audit.
+    <button class="copy-btn" onclick="copyText('overview-block',this)">Copy</button>
+  </div>
+</div>
+
+<!-- Services -->
+<div class="template-card">
+  <div class="label">Service Packages (for Upwork Project Catalog)</div>
+  <div class="service-row">
+    <div class="service-title">Basic<br><span style="font-size:12px;font-weight:400;color:#888">$49</span></div>
+    <div class="service-detail">
+      GEO Quick Audit: I'll analyze your website's AI search visibility, identify top 5 issues, and deliver an HTML report with actionable fixes. 48h delivery.
+    </div>
+  </div>
+  <div class="service-row">
+    <div class="service-title">Standard<br><span style="font-size:12px;font-weight:400;color:#888">$149</span></div>
+    <div class="service-detail">
+      Deep GEO Strategy: Full visibility audit + competitor benchmark + content rewrite for 3 key pages + Schema code. Includes 14-day follow-up check. 5-day delivery.
+    </div>
+  </div>
+  <div class="service-row">
+    <div class="service-title">Premium<br><span style="font-size:12px;font-weight:400;color:#888">$349/month</span></div>
+    <div class="service-detail">
+      Monthly AI Visibility Retainer: Weekly tracking of your brand mentions in ChatGPT/Perplexity, monthly detailed report, competitor monitoring, and ongoing content optimization. Priority support.
+    </div>
+  </div>
+</div>
+
+<!-- Proposal Template -->
+<div class="template-card">
+  <div class="label">Proposal Template (投递用话术)</div>
+  <div class="copy-block" id="proposal-block" style="line-height:1.8">
+Hi [Client Name],
+
+I noticed your job post about [topic] and I wanted to reach out with a concrete idea — not just a generic proposal.
+
+Here's what I'd do for you:
+
+1. First, I'd run an automated GEO audit on your product pages to see where you currently stand in ChatGPT/Perplexity results (I have a custom Python tool for this — not guesswork).
+
+2. Then I'd deliver a report showing: which keywords you're missing, which competitors are getting cited instead of you, and exact content changes needed.
+
+3. After optimization, I'd track your AI visibility for 2 weeks to measure the impact.
+
+I've done similar work for [mention any case study or say "several e-commerce brands"] and consistently achieved [mention result: e.g. 2x AI citation rate / top-3 placement].
+
+My fixed-price quote for this: $[amount] with [timeframe] delivery.
+
+Want to see a sample audit report? I can send one over.
+
+Best,
+[Your Name]
+    <button class="copy-btn" onclick="copyText('proposal-block',this)">Copy</button>
+  </div>
+</div>
+
+<!-- Skills -->
+<div class="template-card">
+  <div class="label">Skills to Add on Profile</div>
+  <div class="copy-block">
+AI Search Optimization, Generative Engine Optimization, ChatGPT Marketing, Perplexity AI, SEO Strategy, E-commerce SEO, Amazon Listing Optimization, Shopify SEO, Content Strategy, Schema Markup, Python Automation, Data Analysis
+    <button class="copy-btn" onclick="
+      const txt = this.parentElement.textContent.replace('Copy','').trim();
+      navigator.clipboard.writeText(txt);
+      this.textContent='Copied';this.classList.add('copied');
+      setTimeout(()=>{this.textContent='Copy';this.classList.remove('copied')},1500)
+    ">Copy</button>
+  </div>
+</div>
+
+<!-- Tips -->
+<div class="template-card" style="background:#E1F5EE">
+  <div class="label" style="color:#0F6E56">Quick Tips for Upwork Success</div>
+  <div style="font-size:13px;line-height:2">
+    1. Complete profile 100% before applying (photo + portfolio + verified ID)<br>
+    2. First 3 jobs: bid low ($15-25), focus on getting 5-star reviews<br>
+    3. Include a sample audit report in your portfolio section<br>
+    4. Apply within 30 minutes of job posting (early applicants get seen)<br>
+    5. Mention one specific thing from the client's job post — proves you read it<br>
+    6. Use "Rising Talent" badge as your first milestone target
+  </div>
+</div>
+
+<script>
+function copyText(blockId, btn) {
+  const block = document.getElementById(blockId);
+  const text = block.textContent.replace(/Copy$/,'').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>

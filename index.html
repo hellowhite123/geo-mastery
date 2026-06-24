@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO Mastery — 项目仪表板</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --primary: #4f6ef7;
+    --primary-light: #eef0fe;
+    --accent: #ff6b35;
+    --accent-light: #fff2ed;
+    --green: #22c55e;
+    --green-light: #f0fdf4;
+    --text: #1a1d2e;
+    --sub: #6b7280;
+    --border: #e5e7eb;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.6; }
+
+  /* Header */
+  .header { background: linear-gradient(135deg, #4f6ef7 0%, #7c3aed 100%); color: white; padding: 28px 20px 22px; }
+  .header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; }
+  .header p { opacity: 0.85; font-size: 0.88rem; margin-top: 4px; }
+  .header-meta { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 12px; font-size: 0.78rem; font-weight: 500; }
+
+  /* Layout */
+  .container { max-width: 780px; margin: 0 auto; padding: 16px; }
+  .section { margin-bottom: 18px; }
+  .section-title { font-size: 0.78rem; font-weight: 600; color: var(--sub); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
+
+  /* Card */
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; border: 1px solid var(--border); }
+
+  /* Progress */
+  .progress-wrap { margin: 6px 0 0; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--sub); margin-bottom: 6px; }
+  .progress-bar { background: #e9ecef; border-radius: 8px; height: 8px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, var(--primary), #7c3aed); border-radius: 8px; height: 100%; transition: width 0.6s ease; }
+
+  /* Roadmap */
+  .roadmap { display: flex; flex-direction: column; gap: 0; }
+  .phase { display: flex; gap: 12px; position: relative; padding-bottom: 18px; }
+  .phase:last-child { padding-bottom: 0; }
+  .phase-line { display: flex; flex-direction: column; align-items: center; }
+  .phase-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+  .phase-dot.done { background: var(--green); color: white; }
+  .phase-dot.active { background: var(--primary); color: white; box-shadow: 0 0 0 4px var(--primary-light); }
+  .phase-dot.upcoming { background: var(--border); color: var(--sub); }
+  .phase-connector { width: 2px; flex: 1; background: var(--border); margin: 4px 0; }
+  .phase-connector.done { background: var(--green); }
+  .phase-content { flex: 1; padding-top: 3px; }
+  .phase-title { font-size: 0.9rem; font-weight: 600; }
+  .phase-title.active { color: var(--primary); }
+  .phase-subtitle { font-size: 0.78rem; color: var(--sub); margin-top: 2px; }
+  .phase-tag { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-top: 4px; font-weight: 500; }
+  .tag-active { background: var(--primary-light); color: var(--primary); }
+  .tag-upcoming { background: #f3f4f6; color: var(--sub); }
+  .tag-done { background: var(--green-light); color: var(--green); }
+
+  /* Nav grid */
+  .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nav-item { background: var(--card); border-radius: 12px; border: 1px solid var(--border); padding: 14px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 6px; transition: box-shadow 0.2s, transform 0.15s; }
+  .nav-item:hover { box-shadow: 0 4px 16px rgba(79,110,247,0.12); transform: translateY(-1px); border-color: var(--primary); }
+  .nav-icon { font-size: 1.4rem; }
+  .nav-title { font-size: 0.87rem; font-weight: 600; }
+  .nav-desc { font-size: 0.75rem; color: var(--sub); }
+  .nav-folder { font-size: 0.7rem; background: #f3f4f6; color: var(--sub); padding: 2px 8px; border-radius: 8px; display: inline-block; margin-top: 2px; width: fit-content; }
+
+  /* Stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 12px; text-align: center; }
+  .stat-number { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .stat-label { font-size: 0.72rem; color: var(--sub); margin-top: 2px; }
+  .stat-target { font-size: 0.68rem; color: #9ca3af; }
+
+  /* Tasks */
+  .task-list { display: flex; flex-direction: column; gap: 8px; }
+  .task-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--card); border-radius: 10px; border: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+  .task-item:hover { background: var(--primary-light); border-color: var(--primary); }
+  .task-item.done { opacity: 0.5; }
+  .task-item.done .task-text { text-decoration: line-through; }
+  .task-check { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; transition: all 0.15s; }
+  .task-item.done .task-check { background: var(--green); border-color: var(--green); color: white; }
+  .task-text { font-size: 0.85rem; flex: 1; }
+  .task-tag { font-size: 0.7rem; padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
+  .tag-now { background: var(--accent-light); color: var(--accent); }
+  .tag-week { background: var(--primary-light); color: var(--primary); }
+  .tag-month { background: #f3f4f6; color: var(--sub); }
+
+  /* Tip */
+  .tip { background: var(--primary-light); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0; padding: 12px 14px; font-size: 0.82rem; color: var(--primary); }
+  .tip strong { display: block; margin-bottom: 2px; }
+
+  /* Footer */
+  .footer { text-align: center; font-size: 0.75rem; color: #9ca3af; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🚀 GEO Mastery</h1>
+  <p>生成式引擎优化学习 · 接单变现项目</p>
+  <div class="header-meta">
+    <span class="badge">📅 开始：2026-06-22</span>
+    <span class="badge">🎯 目标：12个月全职转型</span>
+    <span class="badge">📍 阶段1 · 第1周</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 整体进度 -->
+  <div class="section">
+    <div class="section-title">整体进度</div>
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>阶段 1 / 6</span><span id="pct">2%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog" style="width:2%"></div></div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--sub);margin-top:10px;">
+        当前：<strong style="color:var(--primary)">基础建设期</strong> — 学习 GEO 核心概念、搭建工具、启动接单平台注册
+      </div>
+    </div>
+  </div>
+
+  <!-- 路线图 -->
+  <div class="section">
+    <div class="section-title">12个月路线图</div>
+    <div class="card">
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot active">1</div>
+            <div class="phase-connector"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title active">阶段 1 · 基础建设</div>
+            <div class="phase-subtitle">第 1–4 周 | 学 GEO + 搭工具 + 注册平台</div>
+            <span class="phase-tag tag-active">▶ 进行中</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot upcoming">2</div>
+            <div class="phase-connector"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title">阶段 2 · 首单突破</div>
+            <div class="phase-subtitle">第 5–8 周 | 交付第 1 单，积累真实案例</div>
+            <span class="phase-tag tag-upcoming">待开始</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot upcoming">3</div>
+            <div class="phase-connector"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title">阶段 3 · 稳定接单</div>
+            <div class="phase-subtitle">第 9–12 周 | 付费单稳定，Upwork JSS ≥ 90%</div>
+            <span class="phase-tag tag-upcoming">待开始</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot upcoming">4</div>
+            <div class="phase-connector"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title">阶段 4 · 副业稳定</div>
+            <div class="phase-subtitle">第 4–6 月 | 月入 ¥5000+ / $500+</div>
+            <span class="phase-tag tag-upcoming">待开始</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot upcoming">5</div>
+            <div class="phase-connector"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title">阶段 5 · 规模化</div>
+            <div class="phase-subtitle">第 7–9 月 | 月入 ¥15000+，标准化套餐</div>
+            <span class="phase-tag tag-upcoming">待开始</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-line">
+            <div class="phase-dot upcoming">6</div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-title">阶段 6 · 全职转型</div>
+            <div class="phase-subtitle">第 10–12 月 | 全职 GEO，考虑工具产品化</div>
+            <span class="phase-tag tag-upcoming">待开始</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 收入追踪 -->
+  <div class="section">
+    <div class="section-title">变现进度</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="income-cny">¥0</div>
+        <div class="stat-label">国内月收入</div>
+        <div class="stat-target">目标 ¥3000+</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="income-usd">$0</div>
+        <div class="stat-label">Upwork月收入</div>
+        <div class="stat-target">目标 $500+</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="cases">0</div>
+        <div class="stat-label">成功案例</div>
+        <div class="stat-target">目标 ≥ 3 个</div>
+      </div>
+    </div>
+    <div style="text-align:right; margin-top:8px;">
+      <button onclick="openIncomeEdit()" style="font-size:0.75rem; color:var(--primary); background:none; border:none; cursor:pointer; text-decoration:underline;">更新数据</button>
+    </div>
+  </div>
+
+  <!-- 本周任务 -->
+  <div class="section">
+    <div class="section-title">本周行动清单</div>
+    <div class="task-list" id="tasks">
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">申请 Perplexity API Key（perplexity.ai → Settings → API）</div>
+        <span class="task-tag tag-now">立刻做</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">运行 geo_tracker.py 完成第一次 AI 引用分析</div>
+        <span class="task-tag tag-now">立刻做</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">注册 Upwork，填写 Profile（使用接单变现模板）</div>
+        <span class="task-tag tag-now">立刻做</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">阅读 GEO 奠基论文摘要（arxiv.org/abs/2311.09735）</div>
+        <span class="task-tag tag-week">本周</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">完成市场调研：猪八戒搜索"GEO优化"记录竞品定价</div>
+        <span class="task-tag tag-week">本周</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">用 Product Schema 标记给一个电商产品页做 GEO 优化练习</div>
+        <span class="task-tag tag-week">本周</span>
+      </div>
+      <div class="task-item" onclick="toggle(this)">
+        <div class="task-check"></div>
+        <div class="task-text">给目标客户品类写一篇符合 GEO 原则的选购指南</div>
+        <span class="task-tag tag-month">本月</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 资源导航 -->
+  <div class="section">
+    <div class="section-title">项目文件</div>
+    <div class="nav-grid">
+      <a class="nav-item" href="学习计划/第一周学习计划.html">
+        <div class="nav-icon">📅</div>
+        <div class="nav-title">第一周学习计划</div>
+        <div class="nav-desc">D1-D5 任务清单，含进度追踪和 Python 代码</div>
+        <div class="nav-folder">学习计划/</div>
+      </a>
+      <a class="nav-item" href="工具/geo_tracker.py">
+        <div class="nav-icon">🐍</div>
+        <div class="nav-title">geo_tracker.py</div>
+        <div class="nav-desc">AI 搜索引用分析器，输入关键词自动分析</div>
+        <div class="nav-folder">工具/</div>
+      </a>
+      <a class="nav-item" href="接单变现/市场调研模板.html">
+        <div class="nav-icon">📊</div>
+        <div class="nav-title">市场调研模板</div>
+        <div class="nav-desc">三平台竞品分析，了解市场定价和需求</div>
+        <div class="nav-folder">接单变现/</div>
+      </a>
+      <a class="nav-item" href="接单变现/Upwork资料模板.html">
+        <div class="nav-icon">🌐</div>
+        <div class="nav-title">Upwork 资料模板</div>
+        <div class="nav-desc">Profile + Proposal + 服务套餐英文模板</div>
+        <div class="nav-folder">接单变现/</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 外部资源 -->
+  <div class="section">
+    <div class="section-title">常用链接</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <a href="https://perplexity.ai" target="_blank" style="text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-size:0.85rem;">
+        <span style="font-size:1.1rem;">🔍</span><span>Perplexity AI — 主要测试和监测平台</span>
+      </a>
+      <a href="https://arxiv.org/abs/2311.09735" target="_blank" style="text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-size:0.85rem;">
+        <span style="font-size:1.1rem;">📄</span><span>GEO 奠基论文 — arxiv.org/abs/2311.09735</span>
+      </a>
+      <a href="https://www.upwork.com" target="_blank" style="text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-size:0.85rem;">
+        <span style="font-size:1.1rem;">💼</span><span>Upwork — 海外接单平台</span>
+      </a>
+      <a href="https://docs.perplexity.ai" target="_blank" style="text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-size:0.85rem;">
+        <span style="font-size:1.1rem;">📖</span><span>Perplexity API 文档</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 提示 -->
+  <div class="tip">
+    <strong>💡 核心思路</strong>
+    Python 能力是你的壁垒。大多数 GEO 从业者只会写内容，你能自动化分析和监测——这是你比别人快 2-3 倍的根本原因。
+  </div>
+
+</div>
+
+<div class="footer">GEO Mastery · 由 WorkBuddy 协助管理 · 最后更新 2026-06-24</div>
+
+<!-- 收入更新弹窗 -->
+<div id="income-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;display:flex;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:24px;width:280px;box-shadow:0 8px 32px rgba(0,0,0,0.15);">
+    <h3 style="font-size:0.95rem;margin-bottom:14px;">更新变现数据</h3>
+    <label style="font-size:0.82rem;color:var(--sub);">国内月收入（¥）</label>
+    <input id="input-cny" type="number" placeholder="0" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.9rem;margin:4px 0 12px;">
+    <label style="font-size:0.82rem;color:var(--sub);">Upwork 月收入（$）</label>
+    <input id="input-usd" type="number" placeholder="0" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.9rem;margin:4px 0 12px;">
+    <label style="font-size:0.82rem;color:var(--sub);">成功案例数量</label>
+    <input id="input-cases" type="number" placeholder="0" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:0.9rem;margin:4px 0 16px;">
+    <div style="display:flex;gap:10px;">
+      <button onclick="saveIncome()" style="flex:1;background:var(--primary);color:white;border:none;border-radius:8px;padding:10px;font-size:0.85rem;cursor:pointer;">保存</button>
+      <button onclick="closeModal()" style="flex:1;background:#f3f4f6;color:var(--sub);border:none;border-radius:8px;padding:10px;font-size:0.85rem;cursor:pointer;">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 任务勾选
+  function toggle(el) {
+    el.classList.toggle('done');
+    const check = el.querySelector('.task-check');
+    check.textContent = el.classList.contains('done') ? '✓' : '';
+    saveState();
+  }
+
+  // 数据持久化
+  function saveState() {
+    const tasks = Array.from(document.querySelectorAll('.task-item')).map(t => t.classList.contains('done'));
+    localStorage.setItem('geo_tasks', JSON.stringify(tasks));
+    updateProgress();
+  }
+
+  function loadState() {
+    const saved = localStorage.getItem('geo_tasks');
+    if (saved) {
+      JSON.parse(saved).forEach((done, i) => {
+        const task = document.querySelectorAll('.task-item')[i];
+        if (task && done) {
+          task.classList.add('done');
+          task.querySelector('.task-check').textContent = '✓';
+        }
+      });
+    }
+    // 收入数据
+    const inc = localStorage.getItem('geo_income');
+    if (inc) {
+      const d = JSON.parse(inc);
+      document.getElementById('income-cny').textContent = '¥' + (d.cny || 0);
+      document.getElementById('income-usd').textContent = '$' + (d.usd || 0);
+      document.getElementById('cases').textContent = d.cases || 0;
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-item').length;
+    const done = document.querySelectorAll('.task-item.done').length;
+    const pct = all ? Math.round(done / all * 100 * 0.08 + 2) : 2; // 任务完成度对应0-10%的总进度
+    document.getElementById('pct').textContent = Math.min(pct, 10) + '%';
+    document.getElementById('prog').style.width = Math.min(pct, 10) + '%';
+  }
+
+  // 收入弹窗
+  function openIncomeEdit() {
+    const inc = JSON.parse(localStorage.getItem('geo_income') || '{}');
+    document.getElementById('input-cny').value = inc.cny || '';
+    document.getElementById('input-usd').value = inc.usd || '';
+    document.getElementById('input-cases').value = inc.cases || '';
+    document.getElementById('income-modal').style.display = 'flex';
+  }
+  function saveIncome() {
+    const d = {
+      cny: document.getElementById('input-cny').value || 0,
+      usd: document.getElementById('input-usd').value || 0,
+      cases: document.getElementById('input-cases').value || 0,
+    };
+    localStorage.setItem('geo_income', JSON.stringify(d));
+    document.getElementById('income-cny').textContent = '¥' + d.cny;
+    document.getElementById('income-usd').textContent = '$' + d.usd;
+    document.getElementById('cases').textContent = d.cases;
+    closeModal();
+  }
+  function closeModal() {
+    document.getElementById('income-modal').style.display = 'none';
+  }
+
+  loadState();
+</script>
+</body>
+</html>

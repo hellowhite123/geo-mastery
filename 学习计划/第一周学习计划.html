@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO 第一周学习计划</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f4f1; color: #2C2C2A; line-height: 1.6;
+    max-width: 680px; margin: 0 auto; padding: 24px 16px 60px;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #6b6b66; margin-bottom: 24px; }
+
+  .goal-banner {
+    background: #EEEDFE; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
+    border-left: 4px solid #7F77DD;
+  }
+  .goal-banner .label { font-size: 11px; color: #534AB7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .goal-banner .text { font-size: 14px; color: #26215C; font-weight: 500; }
+
+  .day-card {
+    background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .day-card.weekend { background: #fafaf7; border: 1.5px dashed #d3d1c7; }
+
+  .day-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .day-badge {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .day-info { flex: 1; }
+  .day-title { font-size: 15px; font-weight: 600; }
+  .day-desc { font-size: 12px; color: #888780; margin-top: 2px; }
+
+  .task-list { list-style: none; }
+  .task-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .task-item:last-child { margin-bottom: 0; }
+
+  .task-checkbox {
+    width: 20px; height: 20px; border: 2px solid #d3d1c7; border-radius: 4px;
+    flex-shrink: 0; cursor: pointer; appearance: none; margin-top: 1px;
+    position: relative; transition: all 0.15s;
+  }
+  .task-checkbox:checked {
+    background: #639922; border-color: #639922;
+  }
+  .task-checkbox:checked::after {
+    content: ''; position: absolute; left: 5px; top: 1px;
+    width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .task-label { font-size: 13px; color: #2C2C2A; cursor: pointer; flex: 1; }
+  .task-checkbox:checked + .task-label { color: #888780; text-decoration: line-through; }
+
+  .tag {
+    display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 4px;
+    margin-left: 6px; font-weight: 500; vertical-align: middle;
+  }
+  .tag-purple { background: #EEEDFE; color: #534AB7; }
+  .tag-teal { background: #E1F5EE; color: #0F6E56; }
+  .tag-amber { background: #FAEEDA; color: #854F0B; }
+  .tag-green { background: #EAF3DE; color: #3B6D11; }
+
+  .code-block {
+    background: #2C2C2A; color: #EAF3DE; border-radius: 8px; padding: 16px; margin-top: 12px;
+    font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; line-height: 1.7;
+    overflow-x: auto; white-space: pre;
+  }
+  .code-block .comment { color: #888780; }
+  .code-block .keyword { color: #85B7EB; }
+  .code-block .string { color: #FAC775; }
+  .code-block .func { color: #F0997B; }
+
+  .progress-bar-outer {
+    background: #e8e8e3; border-radius: 8px; height: 8px; margin-top: 20px; margin-bottom: 8px;
+  }
+  .progress-bar-inner {
+    background: #7F77DD; border-radius: 8px; height: 100%; width: 0%; transition: width 0.3s;
+  }
+  .progress-text { font-size: 12px; color: #888780; text-align: center; margin-bottom: 24px; }
+
+  .section-title {
+    font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #444441;
+  }
+</style>
+</head>
+<body>
+
+<h1>GEO 第一周学习计划</h1>
+<p class="subtitle">生成式引擎优化 · 每天约 1-1.5 小时</p>
+
+<div class="goal-banner">
+  <div class="label">本周目标</div>
+  <div class="text">搞清楚 GEO 是什么、和 SEO 的本质区别、AI 搜索如何工作</div>
+</div>
+
+<div class="progress-bar-outer">
+  <div class="progress-bar-inner" id="progressBar"></div>
+</div>
+<p class="progress-text"><span id="progressCount">0</span> / <span id="progressTotal">0</span> 项已完成</p>
+
+<!-- D1 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#EEEDFE;color:#534AB7">D1</div>
+    <div class="day-info">
+      <div class="day-title">周一 — AI 搜索全景观察</div>
+      <div class="day-desc">亲手感受 AI 搜索与传统搜索的差异</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">打开 Perplexity.ai，搜索 5 个你感兴趣的问题（比如"买运动耳机推荐"），观察：它引用了哪些网站、内容格式是什么样的</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">同样的问题在 Google 搜索，对比两种结果的差异<span class="tag tag-purple">关键洞察</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">用 ChatGPT 搜同样的问题，再对比一次——哪些品牌/网站反复出现？</span>
+    </li>
+  </ul>
+</div>
+
+<!-- D2 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#E1F5EE;color:#0F6E56">D2</div>
+    <div class="day-info">
+      <div class="day-title">周二 — 读 GEO 奠基论文</div>
+      <div class="day-desc">约 45 分钟，不需要全读，重点段落即可</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">搜索论文：<strong>arxiv.org</strong> 搜 "GEO Generative Engine Optimization 2023"，找到 Singh 等人的那篇</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">重点读：Abstract（摘要）+ Section 3（实验设计）+ Section 5（哪些优化策略有效）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">记下论文里提到的有效策略清单（大约 8-9 条），这是整个领域最重要的参考依据<span class="tag tag-teal">必读</span></span>
+    </li>
+  </ul>
+</div>
+
+<!-- D3 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#E6F1FB;color:#185FA5">D3</div>
+    <div class="day-info">
+      <div class="day-title">周三 — 理解 RAG 机制</div>
+      <div class="day-desc">AI 搜索的底层原理，理解它才能知道怎么优化</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">搜索并阅读：什么是 RAG（检索增强生成），推荐搜 "RAG explained simply"，找一篇中文科普即可</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">核心要搞懂：AI 如何决定"从哪些网页里取内容"——相关性、权威性、内容格式三个维度</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">思考：你想优化的网站/内容，在这三个维度上目前是什么水平？</span>
+    </li>
+  </ul>
+</div>
+
+<!-- D4 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#FAEEDA;color:#854F0B">D4</div>
+    <div class="day-info">
+      <div class="day-title">周四 — GEO 与 SEO 深度对比</div>
+      <div class="day-desc">建立自己的认知框架，而不只是背记别人的结论</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">阅读 Search Engine Land 或 Semrush 博客中关于 GEO vs SEO 的文章（搜 "GEO vs SEO 2024"）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">自己整理一张对比表：在"目标受众/优化对象/核心指标/内容要求"四个维度上，两者有何不同</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">结论：SEO 优化的内容对 GEO 有没有帮助？哪些有，哪些没有？<span class="tag tag-amber">主动思考</span></span>
+    </li>
+  </ul>
+</div>
+
+<!-- D5 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#EAF3DE;color:#3B6D11">D5</div>
+    <div class="day-info">
+      <div class="day-title">周五 — 写第一个 Python 监测脚本</div>
+      <div class="day-desc">用代码把这周学的理论落地，约 1 小时</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">申请 Perplexity API Key（perplexity.ai → Settings → API，注册即有 $5 免费额度）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">安装 requests 库，调用 Perplexity API 搜索 3 个关键词</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">解析返回结果，提取引用域名列表 + 出现位置，统计高频域名——你的第一个竞品分析工具<span class="tag tag-green">动手</span></span>
+    </li>
+  </ul>
+  <div class="code-block"><span class="comment"># 示例代码起点</span>
+<span class="keyword">import</span> requests
+<span class="keyword">from</span> urllib.parse <span class="keyword">import</span> urlparse
+<span class="keyword">from</span> collections <span class="keyword">import</span> Counter
+
+PPLX_API_KEY = <span class="string">"你的 API Key"</span>
+
+<span class="keyword">def</span> <span class="func">query_perplexity</span>(question):
+    resp = requests.post(
+        <span class="string">"https://api.perplexity.ai/chat/completions"</span>,
+        headers={<span class="string">"Authorization"</span>: <span class="string">f"Bearer </span>{PPLX_API_KEY}<span class="string">"</span>},
+        json={
+            <span class="string">"model"</span>: <span class="string">"sonar"</span>,
+            <span class="string">"messages"</span>: [{<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: question}],
+            <span class="string">"return_citations"</span>: True
+        }
+    )
+    <span class="keyword">return</span> resp.json()
+
+<span class="keyword">def</span> <span class="func">extract_domains</span>(result):
+    <span class="keyword">return</span> [urlparse(u).netloc <span class="keyword">for</span> u <span class="keyword">in</span> result.get(<span class="string">"citations"</span>, [])]
+
+keywords = [<span class="string">"跑步耳机推荐"</span>, <span class="string">"电商选品工具"</span>, <span class="string">"Python 学习入门"</span>]
+all_domains = []
+
+<span class="keyword">for</span> kw <span class="keyword">in</span> keywords:
+    data = query_perplexity(kw)
+    domains = extract_domains(data)
+    <span class="func">print</span>(<span class="string">f"\n</span>[{kw}]<span class="string"> 引用域名："</span>)
+    <span class="keyword">for</span> d <span class="keyword">in</span> domains:
+        <span class="func">print</span>(<span class="string">f"  - </span>{d}<span class="string">"</span>)
+    all_domains.extend(domains)
+
+<span class="func">print</span>(<span class="string">"\n</span>== 出现最多的域名 ==<span class="string">"</span>)
+<span class="keyword">for</span> d, c <span class="keyword">in</span> Counter(all_domains).most_common(10):
+    <span class="func">print</span>(<span class="string">f"  </span>{d}<span class="string">: </span>{c}<span class="string"> 次"</span>)
+</div>
+</div>
+
+<!-- Weekend -->
+<div class="day-card weekend">
+  <div class="day-header">
+    <div class="day-badge" style="background:#d3d1c7;color:#5F5E5A">S</div>
+    <div class="day-info">
+      <div class="day-title">周末 — 复盘 + 准备第二周</div>
+      <div class="day-desc">沉淀 + 方向确认</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">回顾这周：GEO 核心逻辑是否已经清晰？能不能用一句话解释给别人听？</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">确定一个练习用的目标网站或内容方向（自己的博客、所在公司网站、或一个虚构场景都行）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">预习：打开 Schema.org/Product，看看结构化数据的基本格式</span>
+    </li>
+  </ul>
+</div>
+
+<div style="font-size:13px;color:#6b6b66;text-align:center;margin-top:8px;line-height:1.8">
+  完成第一周后，回到 WorkBuddy 继续第二周学习。<br>
+  第二周预告：内容权威性建设 + Schema 结构化标记
+</div>
+
+<script>
+function updateProgress() {
+  const all = document.querySelectorAll('.task-checkbox');
+  const done = document.querySelectorAll('.task-checkbox:checked');
+  const total = all.length;
+  const count = done.length;
+  const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = count;
+  document.getElementById('progressTotal').textContent = total;
+
+  localStorage.setItem('geo-week1-progress', JSON.stringify(
+    Array.from(all).map(cb => cb.checked)
+  ));
+}
+
+(function restoreProgress() {
+  const saved = JSON.parse(localStorage.getItem('geo-week1-progress') || '[]');
+  const all = document.querySelectorAll('.task-checkbox');
+  if (saved.length === all.length) {
+    all.forEach((cb, i) => { cb.checked = saved[i]; });
+  }
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
