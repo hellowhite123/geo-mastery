@@ -1,0 +1,17 @@
+# GEO Tracker 输出报告（自动生成，不提交）
+geo_reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
