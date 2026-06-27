@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO 第三周学习计划</title>
+<style>
+  * { margin:0; padding:0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f0fb; color: #1a1a2e; line-height: 1.6;
+    max-width: 680px; margin: 0 auto; padding: 24px 16px 60px;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; color: #4c1d95; }
+  .subtitle { font-size: 13px; color: #7c6b9e; margin-bottom: 24px; }
+
+  .goal-banner {
+    background: #ede9fe; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
+    border-left: 4px solid #7c3aed;
+  }
+  .goal-banner .label { font-size: 11px; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .goal-banner .text { font-size: 14px; color: #4c1d95; font-weight: 500; }
+
+  .week-badge {
+    display: inline-block; background: #7c3aed; color: white;
+    border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .day-card {
+    background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  }
+  .day-card.weekend { background: #fdf4ff; border: 1.5px dashed #d8b4fe; }
+
+  .day-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .day-badge {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .day-info { flex: 1; }
+  .day-title { font-size: 15px; font-weight: 600; }
+  .day-desc { font-size: 12px; color: #7c6b9e; margin-top: 2px; }
+
+  .task-list { list-style: none; }
+  .task-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .task-item:last-child { margin-bottom: 0; }
+
+  .task-checkbox {
+    width: 20px; height: 20px; border: 2px solid #d8b4fe; border-radius: 4px;
+    flex-shrink: 0; margin-top: 1px; cursor: pointer; background: white;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .task-checkbox.checked { background: #7c3aed; border-color: #7c3aed; }
+  .task-checkbox.checked::after { content: '✓'; color: white; font-size: 12px; }
+
+  .task-content { flex: 1; }
+  .task-title { font-size: 13.5px; font-weight: 500; }
+  .task-detail { font-size: 12px; color: #6b7280; margin-top: 3px; }
+  .task-item.done .task-title { text-decoration: line-through; color: #9ca3af; }
+
+  .code-block {
+    background: #1e1e1e; color: #d4d4d4; border-radius: 8px;
+    padding: 12px 14px; font-size: 12px; line-height: 1.7;
+    font-family: 'Courier New', monospace; margin: 10px 0; overflow-x: auto;
+  }
+  .code-comment { color: #6a9955; }
+  .code-keyword { color: #569cd6; }
+  .code-string { color: #ce9178; }
+  .code-fn { color: #dcdcaa; }
+  .code-var { color: #9cdcfe; }
+  .code-num { color: #b5cea8; }
+
+  .tip-box {
+    background: #ede9fe; border-radius: 8px; padding: 12px 14px; margin: 10px 0;
+    font-size: 12.5px; color: #4c1d95; border-left: 3px solid #7c3aed;
+  }
+  .tip-box .tip-icon { margin-right: 4px; }
+
+  .template-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    padding: 12px 14px; font-size: 12.5px; margin: 10px 0; color: #334155;
+  }
+  .template-box .template-label {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; color: #7c3aed; margin-bottom: 6px;
+  }
+
+  .progress-bar-wrap { margin: 16px 0 4px; }
+  .progress-label { font-size: 12px; color: #7c6b9e; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .progress-bar { background: #e9d5ff; border-radius: 6px; height: 8px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, #7c3aed, #a855f7); border-radius: 6px; height: 100%; transition: width 0.5s; }
+
+  .milestone-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .milestone-chip {
+    font-size: 11.5px; border-radius: 20px; padding: 4px 12px; font-weight: 500;
+  }
+  .chip-done { background: #dcfce7; color: #166534; }
+  .chip-active { background: #ede9fe; color: #7c3aed; border: 1px solid #c4b5fd; }
+  .chip-upcoming { background: #f1f5f9; color: #64748b; }
+
+  .footer-note { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+  .divider { height: 1px; background: #e9d5ff; margin: 4px 0 12px; }
+
+  .reward-box {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    border-radius: 12px; padding: 16px 20px; color: white; margin: 20px 0;
+  }
+  .reward-box h3 { font-size: 14px; margin-bottom: 8px; }
+  .reward-box p { font-size: 13px; opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<h1>📞 GEO 第三周学习计划</h1>
+<p class="subtitle">2026 年 第 3 周 · D15–D21 · 客户获取 + 首单突破</p>
+
+<div class="goal-banner">
+  <div class="label">本周目标</div>
+  <div class="text">完成第一次客户沟通，争取拿到第一个付费单（哪怕是低价试单），并建立可复用的接单 SOP</div>
+</div>
+
+<span class="week-badge">WEEK 3</span>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label"><span>12个月路线图</span><span id="wpct">17%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="wprog" style="width:17%"></div></div>
+</div>
+
+<div class="milestone-row">
+  <span class="milestone-chip chip-done">✓ 第1周 基础认知</span>
+  <span class="milestone-chip chip-done">✓ 第2周 Schema+优化实战</span>
+  <span class="milestone-chip chip-active">▶ 第3周 首单获取</span>
+  <span class="milestone-chip chip-upcoming">第4周 深度服务</span>
+</div>
+
+<!-- D15 -->
+<div class="day-card" style="margin-top:24px">
+  <div class="day-header">
+    <div class="day-badge" style="background:#ede9fe;color:#7c3aed">D15</div>
+    <div class="day-info">
+      <div class="day-title">周一 — 打磨服务包与定价策略</div>
+      <div class="day-desc">把你会的东西包装成客户愿意买的产品</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">设计三档服务套餐（入门/标准/旗舰）</div>
+        <div class="task-detail">参考你 Upwork 资料模板中的套餐框架，具体化价格和交付物</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">定入门套餐价格（¥299–499 or $30–50）</div>
+        <div class="task-detail">第一单宁可亏点时间也要拿下，建立评价 &gt; 赚钱；注意猪八戒低于 ¥300 的单几乎没利润</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">写一份 300 字的「服务说明书」</div>
+        <div class="task-detail">解释：GEO 是什么 → 你能做什么 → 客户能得到什么结果 → 不适合谁</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">用 geo_tracker.py 跑一个你目标行业的关键词报告</div>
+        <div class="task-detail">这份报告就是你的「案例展示」——截图留用</div>
+      </div>
+    </li>
+  </ul>
+  <div class="template-box" style="margin-top:12px">
+    <div class="template-label">参考 · 三档套餐框架</div>
+    入门版（¥399/$39）：GEO 诊断报告 + 5 条优化建议<br>
+    标准版（¥899/$89）：全页面 Schema 标记 + FAQ 内容 + 报告<br>
+    旗舰版（¥1999/$199）：完整 GEO 优化 + 30 天监测 + 复盘报告
+  </div>
+</div>
+
+<!-- D16 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#dcfce7;color:#166534">D16</div>
+    <div class="day-info">
+      <div class="day-title">周二 — 猪八戒平台上线发布</div>
+      <div class="day-desc">在国内平台发布第一个服务，开始等待询盘</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">在猪八戒完善个人主页（头像/简介/技能标签）</div>
+        <div class="task-detail">关键词写入简介：AI搜索优化、GEO、Perplexity、电商产品页</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">发布第一个服务（入门版 ¥399）</div>
+        <div class="task-detail">标题参考：「AI搜索时代的GEO优化——让你的电商产品被Perplexity推荐」</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">在猪八戒搜索 3–5 个相关需求帖，主动投标报价</div>
+        <div class="task-detail">找关键词：「内容优化」「SEO」「产品页面优化」「AI流量」</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">将你之前做的 Schema 优化实战整理为「案例截图」</div>
+        <div class="task-detail">上传到服务页面作为作品集，显著提升成单率</div>
+      </div>
+    </li>
+  </ul>
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    猪八戒的投标说明要写「客户得到什么」，而不是「我会什么」。前者成单率高 3 倍。
+  </div>
+</div>
+
+<!-- D17 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#fef9c3;color:#854d0e">D17</div>
+    <div class="day-info">
+      <div class="day-title">周三 — Upwork Profile 精修</div>
+      <div class="day-desc">让你的国际平台主页通过算法筛选，被客户找到</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">用你的「Upwork 资料模板」完善 Profile Overview</div>
+        <div class="task-detail">把模板里的占位符全部替换为你的真实技能描述</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">设置时薪（建议 $25–35/hr 起步）</div>
+        <div class="task-detail">过低会被客户怀疑质量；过高无竞争优势。先积累 JSS 评分再涨价</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">添加 Portfolio 项目（用 geo_tracker 报告截图）</div>
+        <div class="task-detail">Upwork 没有案例的 Profile 曝光量极低；哪怕是练习项目也要上传</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">搜索 5 个 Upwork 上的 GEO / AI SEO 职位，套用 Proposal 模板投标</div>
+        <div class="task-detail">关键词：「GEO optimization」「generative engine」「AI search optimization」「Perplexity」</div>
+      </div>
+    </li>
+  </ul>
+  <div class="code-block">
+    <span class="code-comment"># Upwork Proposal 核心结构（英文）</span><br>
+    <span class="code-comment"># 1. Hook（第一句就说你能解决的问题）</span><br>
+    <span class="code-string">"Your product pages aren't showing up in Perplexity or ChatGPT answers."</span><br>
+    <br>
+    <span class="code-comment"># 2. Proof（你做过什么 / 能证明什么）</span><br>
+    <span class="code-string">"I've built a Python tool that tracks AI citation patterns across 100+ queries."</span><br>
+    <br>
+    <span class="code-comment"># 3. Plan（你会怎么做）</span><br>
+    <span class="code-string">"I'll audit your content, add structured data, rewrite key sections..."</span><br>
+    <br>
+    <span class="code-comment"># 4. CTA（让他回复你）</span><br>
+    <span class="code-string">"Can I run a free 10-min audit on one of your product pages?"</span>
+  </div>
+</div>
+
+<!-- D18 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#ffedd5;color:#c2410c">D18</div>
+    <div class="day-info">
+      <div class="day-title">周四 — 客户需求分析与提案撰写</div>
+      <div class="day-desc">学会快速理解客户需求，并写出打动人的方案</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">学习「GEO 诊断」的标准流程（60 分钟）</div>
+        <div class="task-detail">拿到客户域名后你要看什么：Schema 覆盖率、FAQ 数量、引用来源权威性、内容结构</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">对一个真实电商网站（非你自己的）做完整 GEO 诊断</div>
+        <div class="task-detail">用 geo_tracker 抓数据 → 手动检查 Schema → 生成一份 PDF 诊断报告</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">Python 小练习：用 requests + BeautifulSoup 抓取页面 Schema</div>
+        <div class="task-detail">自动检测页面是否有 JSON-LD，节省手动检查时间，这是你的技术壁垒</div>
+      </div>
+    </li>
+  </ul>
+  <div class="code-block">
+    <span class="code-keyword">import</span> requests<br>
+    <span class="code-keyword">from</span> bs4 <span class="code-keyword">import</span> BeautifulSoup<br>
+    <span class="code-keyword">import</span> json<br>
+    <br>
+    <span class="code-keyword">def</span> <span class="code-fn">check_schema</span>(<span class="code-var">url</span>):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">resp</span> = requests.<span class="code-fn">get</span>(<span class="code-var">url</span>, timeout=<span class="code-num">10</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headers={<span class="code-string">"User-Agent"</span>: <span class="code-string">"Mozilla/5.0"</span>})<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">soup</span> = BeautifulSoup(<span class="code-var">resp.text</span>, <span class="code-string">"html.parser"</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">scripts</span> = <span class="code-var">soup</span>.<span class="code-fn">find_all</span>(<span class="code-string">"script"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;attrs={<span class="code-string">"type"</span>: <span class="code-string">"application/ld+json"</span>})<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">schemas</span> = []<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">for</span> <span class="code-var">s</span> <span class="code-keyword">in</span> <span class="code-var">scripts</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">try</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">data</span> = json.<span class="code-fn">loads</span>(<span class="code-var">s</span>.string)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">schemas</span>.<span class="code-fn">append</span>(<span class="code-var">data</span>.get(<span class="code-string">"@type"</span>, <span class="code-string">"Unknown"</span>))<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">except</span>: <span class="code-keyword">pass</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-var">schemas</span> <span class="code-keyword">or</span> [<span class="code-string">"❌ 未检测到 Schema"</span>]<br>
+    <br>
+    <span class="code-comment"># 使用示例</span><br>
+    <span class="code-fn">print</span>(<span class="code-fn">check_schema</span>(<span class="code-string">"https://example.com/product"</span>))
+  </div>
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    安装依赖：<code>pip install requests beautifulsoup4</code>。把这个函数加进 geo_tracker.py，形成更完整的诊断工具。
+  </div>
+</div>
+
+<!-- D19 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#ecfdf5;color:#065f46">D19</div>
+    <div class="day-info">
+      <div class="day-title">周五 — 提升内容被引用概率</div>
+      <div class="day-desc">AI 为什么引用某个内容？学会写「AI 更爱引用」的内容</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">学习 GEO 内容三要素：可引用性 / 权威性 / 直接回答性</div>
+        <div class="task-detail">AI 偏爱：数字统计 / 定义类句子 / 步骤清单 / 明确结论 / FAQ 格式</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">写一篇符合「AI可引用」标准的电商选购指南（500字）</div>
+        <div class="task-detail">主题自选，例如：「2026年蓝牙耳机选购指南 — 噪音消除对比」</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">用 geo_tracker.py 验证该文章的目标关键词是否被 AI 引用</div>
+        <div class="task-detail">对比优化前后，记录数据，形成你的「GEO内容写作SOP」</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">把这篇文章发布到一个可以被爬取的平台（知乎/掘金/微信公众号）</div>
+        <div class="task-detail">发布 = 让 AI 有机会抓取到；没有发布的内容 AI 永远看不见</div>
+      </div>
+    </li>
+  </ul>
+  <div class="template-box">
+    <div class="template-label">AI 可引用内容的信号词</div>
+    ✓ 「根据XXX研究，…」「XXX的核心优势是…」「3个步骤…」<br>
+    ✓ 「推荐……的原因是……」「与XXX相比，XXX在……方面…」<br>
+    ✗ 避免：大量形容词、没有数据的泛泛而谈、过度营销语言
+  </div>
+</div>
+
+<!-- D20-D21 周末 -->
+<div class="day-card weekend">
+  <div class="day-header">
+    <div class="day-badge" style="background:#f3e8ff;color:#7c3aed">周末</div>
+    <div class="day-info">
+      <div class="day-title">D20–D21 — 复盘 + 争取首单</div>
+      <div class="day-desc">第一单哪怕亏时间也要拿，打基础比赚钱更重要</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <ul class="task-list">
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">整理本周所有产出：服务说明书 / 诊断报告 / 内容范文</div>
+        <div class="task-detail">形成「作品集文件夹」，可以直接发给潜在客户</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">在小红书发一篇「AI搜索优化案例」笔记（图文）</div>
+        <div class="task-detail">展示你用 geo_tracker 分析的数据截图；评论区引流接单</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">主动私信猪八戒 / 小红书上的潜在客户（电商卖家）</div>
+        <div class="task-detail">找那些在抱怨「流量下降」「搜索流量没了」的帖子，提供你的服务</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">提交 Upwork 投标 5 个（用 Proposal 模板）</div>
+        <div class="task-detail">每天至少投 2 个；刚开始不要挑，什么价位的都可以试</div>
+      </div>
+    </li>
+    <li class="task-item" onclick="toggle(this)">
+      <div class="task-checkbox"></div>
+      <div class="task-content">
+        <div class="task-title">写下第三周总结：学到了什么 / 卡在哪里 / 下周做什么</div>
+        <div class="task-detail">500 字以内；复盘是进步最快的路径</div>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- 里程碑 -->
+<div class="reward-box">
+  <h3>🎯 第三周里程碑</h3>
+  <p>完成本周计划后，你将拥有：可上线的服务、真实诊断案例、5+ 次投标经历，以及一套 GEO 接单 SOP。<br>到第四周，你的目标是第一次客户对话 → 首单成交。</p>
+</div>
+
+<!-- 进度追踪脚本 -->
+<script>
+  function toggle(item) {
+    const cb = item.querySelector('.task-checkbox');
+    cb.classList.toggle('checked');
+    item.classList.toggle('done');
+    save();
+  }
+  function save() {
+    const states = [...document.querySelectorAll('.task-checkbox')].map(c => c.classList.contains('checked'));
+    localStorage.setItem('geo_w3', JSON.stringify(states));
+    const done = states.filter(Boolean).length;
+    const pct = Math.round(done / states.length * 100 * 0.17 + 10);
+    document.getElementById('wpct').textContent = Math.min(pct, 27) + '%';
+    document.getElementById('wprog').style.width = Math.min(pct, 27) + '%';
+  }
+  function load() {
+    const saved = localStorage.getItem('geo_w3');
+    if (!saved) return;
+    JSON.parse(saved).forEach((v, i) => {
+      if (!v) return;
+      const items = document.querySelectorAll('.task-item');
+      if (items[i]) {
+        items[i].querySelector('.task-checkbox').classList.add('checked');
+        items[i].classList.add('done');
+      }
+    });
+    save();
+  }
+  load();
+</script>
+
+<p class="footer-note">GEO Mastery · 第三周 · 2026-06-27 | 加油，首单就在眼前 💜</p>
+</body>
+</html>
