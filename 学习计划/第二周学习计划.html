@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO 第二周学习计划</title>
+<style>
+  * { margin:0; padding:0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f6fa; color: #1a2a3a; line-height: 1.6;
+    max-width: 680px; margin: 0 auto; padding: 24px 16px 60px;
+  }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; color: #0c4a6e; }
+  .subtitle { font-size: 13px; color: #6b8a9e; margin-bottom: 24px; }
+
+  .goal-banner {
+    background: #e0f2fe; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
+    border-left: 4px solid #0284c7;
+  }
+  .goal-banner .label { font-size: 11px; color: #0369a1; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .goal-banner .text { font-size: 14px; color: #0c4a6e; font-weight: 500; }
+
+  .week-badge {
+    display: inline-block; background: #0284c7; color: white;
+    border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .day-card {
+    background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .day-card.weekend { background: #f0f9ff; border: 1.5px dashed #bae6fd; }
+
+  .day-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .day-badge {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .day-info { flex: 1; }
+  .day-title { font-size: 15px; font-weight: 600; }
+  .day-desc { font-size: 12px; color: #6b8a9e; margin-top: 2px; }
+
+  .task-list { list-style: none; }
+  .task-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .task-item:last-child { margin-bottom: 0; }
+
+  .task-checkbox {
+    width: 20px; height: 20px; border: 2px solid #bae6fd; border-radius: 4px;
+    flex-shrink: 0; cursor: pointer; appearance: none; margin-top: 1px;
+    position: relative; transition: all 0.15s;
+  }
+  .task-checkbox:checked {
+    background: #0284c7; border-color: #0284c7;
+  }
+  .task-checkbox:checked::after {
+    content: ''; position: absolute; left: 5px; top: 1px;
+    width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .task-label { font-size: 13px; color: #1a2a3a; cursor: pointer; flex: 1; }
+  .task-checkbox:checked + .task-label { color: #6b8a9e; text-decoration: line-through; }
+
+  .tag {
+    display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 4px;
+    margin-left: 6px; font-weight: 500; vertical-align: middle;
+  }
+  .tag-blue { background: #e0f2fe; color: #0369a1; }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-amber { background: #fef9c3; color: #854d0e; }
+  .tag-purple { background: #f3e8ff; color: #7c3aed; }
+
+  .code-block {
+    background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 16px; margin-top: 12px;
+    font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; line-height: 1.7;
+    overflow-x: auto; white-space: pre;
+  }
+  .code-block .comment { color: #64748b; }
+  .code-block .keyword { color: #7dd3fc; }
+  .code-block .string { color: #fbbf24; }
+  .code-block .func { color: #34d399; }
+  .code-block .attr { color: #f472b6; }
+
+  .tip-box {
+    background: #f0f9ff; border-left: 3px solid #0284c7;
+    border-radius: 0 8px 8px 0; padding: 10px 14px;
+    font-size: 12px; color: #0369a1; margin-top: 10px;
+  }
+
+  .progress-bar-outer {
+    background: #e0f2fe; border-radius: 8px; height: 8px; margin-top: 20px; margin-bottom: 8px;
+  }
+  .progress-bar-inner {
+    background: #0284c7; border-radius: 8px; height: 100%; width: 0%; transition: width 0.3s;
+  }
+  .progress-text { font-size: 12px; color: #6b8a9e; text-align: center; margin-bottom: 24px; }
+
+  .section-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #0c4a6e; }
+
+  .next-week {
+    background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 12px;
+    padding: 16px 20px; margin-top: 20px; font-size: 13px; color: #0c4a6e; line-height: 1.8;
+  }
+  .next-week strong { color: #0284c7; }
+</style>
+</head>
+<body>
+
+<span class="week-badge">Week 2 / 阶段1</span>
+<h1>GEO 第二周学习计划</h1>
+<p class="subtitle">内容权威性 + 结构化数据 + 首次实战优化 · 每天约 1.5-2 小时</p>
+
+<div class="goal-banner">
+  <div class="label">本周目标</div>
+  <div class="text">掌握 AI 如何判断内容权威性，学会用 Schema 标记内容，完成第一次 GEO 优化实战并测量效果</div>
+</div>
+
+<div class="progress-bar-outer">
+  <div class="progress-bar-inner" id="progressBar"></div>
+</div>
+<p class="progress-text"><span id="progressCount">0</span> / <span id="progressTotal">0</span> 项已完成</p>
+
+<!-- D8 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#e0f2fe;color:#0369a1">D8</div>
+    <div class="day-info">
+      <div class="day-title">周一 — AI 眼中的"权威性"</div>
+      <div class="day-desc">搞懂 E-E-A-T 在 GEO 语境下的新含义</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">阅读：Google 的 E-E-A-T 指南（搜"Google E-E-A-T guidelines 2024"），重点看"Experience"和"Expertise"部分<span class="tag tag-blue">必读</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">思考：AI 引用某篇文章时，是在引用"高权重的域名"还是"内容本身的质量"？用 Perplexity 搜索同一个问题 3 次，观察引用是否稳定</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">列出 5 个你想超越的竞品网站，记录它们的域名权威指标（用 moz.com/free-seo-tools 查 DA 值）<span class="tag tag-purple">动手</span></span>
+    </li>
+  </ul>
+  <div class="tip-box">
+    💡 <strong>核心洞察</strong>：AI 搜索的"权威性"不完全等于 SEO 的 DA/DR。它更看重：内容是否来自被多次引用的源头、作者是否有明确身份、页面是否有清晰的 About/Author 信息。
+  </div>
+</div>
+
+<!-- D9 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#dcfce7;color:#166534">D9</div>
+    <div class="day-info">
+      <div class="day-title">周二 — Schema 结构化数据实战</div>
+      <div class="day-desc">让 AI 更容易"读懂"你的内容</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">打开 Schema.org，浏览 Product、FAQPage、HowTo 三种最常用于 GEO 的 Schema 类型</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">用 Google 的 Rich Results Test（search.google.com/test/rich-results）测试一个电商产品页，看它是否有 Schema 标记</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">写一个 Product Schema JSON-LD 片段（手打，不要复制），包含：name、description、brand、offers、review<span class="tag tag-green">必做</span></span>
+    </li>
+  </ul>
+  <div class="code-block"><span class="comment">&lt;!-- 产品页 Schema 标记示例 --&gt;</span>
+<span class="keyword">&lt;script type="application/ld+json"&gt;</span>
+<span class="keyword">{</span>
+  <span class="attr">"@context"</span>: <span class="string">"https://schema.org"</span>,
+  <span class="attr">"@type"</span>: <span class="string">"Product"</span>,
+  <span class="attr">"name"</span>: <span class="string">"索尼 WH-1000XM5 无线降噪耳机"</span>,
+  <span class="attr">"description"</span>: <span class="string">"行业领先降噪，续航 30h，适合通勤和办公"</span>,
+  <span class="attr">"brand"</span>: { <span class="attr">"@type"</span>: <span class="string">"Brand"</span>, <span class="attr">"name"</span>: <span class="string">"Sony"</span> },
+  <span class="attr">"offers"</span>: {
+    <span class="attr">"@type"</span>: <span class="string">"Offer"</span>,
+    <span class="attr">"priceCurrency"</span>: <span class="string">"CNY"</span>,
+    <span class="attr">"price"</span>: <span class="string">"2299"</span>,
+    <span class="attr">"availability"</span>: <span class="string">"https://schema.org/InStock"</span>
+  },
+  <span class="attr">"aggregateRating"</span>: {
+    <span class="attr">"@type"</span>: <span class="string">"AggregateRating"</span>,
+    <span class="attr">"ratingValue"</span>: <span class="string">"4.7"</span>,
+    <span class="attr">"reviewCount"</span>: <span class="string">"1243"</span>
+  }
+<span class="keyword">}</span>
+<span class="keyword">&lt;/script&gt;</span>
+</div>
+</div>
+
+<!-- D10 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#fef9c3;color:#854d0e">D10</div>
+    <div class="day-info">
+      <div class="day-title">周三 — FAQ 格式内容优化</div>
+      <div class="day-desc">AI 最爱引用的内容格式就是 FAQ</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">用 Perplexity 搜索 5 个电商类问题，统计：AI 回答中 FAQ 格式内容占比多少？引用来源是否多为 FAQ 页？<span class="tag tag-amber">关键实验</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">选一个你熟悉的产品品类，写 10 组 FAQ（问题要口语化，答案要简洁、直接、有数据）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">给这 10 组 FAQ 加上 FAQPage Schema 标记，用 Rich Results Test 验证正确性</span>
+    </li>
+  </ul>
+  <div class="tip-box">
+    💡 <strong>写作技巧</strong>：FAQ 的答案要在第一句话直接回答，不要铺垫。AI 引用时通常只取前 1-2 句。例如："Q: 蓝牙耳机续航多久？A: 主流蓝牙耳机续航在 6-30 小时之间，降噪开启时约减少 30%……"
+  </div>
+</div>
+
+<!-- D11 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#f3e8ff;color:#7c3aed">D11</div>
+    <div class="day-info">
+      <div class="day-title">周四 — 第一次优化实战</div>
+      <div class="day-desc">选一个真实页面，做完整的 GEO 优化</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">确定一个目标页面（自己的网站/博客，或选一个朋友的电商产品页），用 geo_tracker.py 跑一次基准测试，记录当前被引用情况</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">对目标页面实施 3 项优化：① 加 Product/FAQPage Schema ② 在标题/H1 中加入"口语化"问题词 ③ 增加引用来源（链接到权威站点）<span class="tag tag-green">核心实战</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">用 Python 提交页面到 Google Indexing API（让 Google 快速重新抓取），或者用 Search Console 的"请求编入索引"功能</span>
+    </li>
+  </ul>
+  <div class="code-block"><span class="comment"># 提交 URL 到 Search Console（需要提前配置）</span>
+<span class="keyword">import</span> requests
+
+SC_ACCESS_TOKEN = <span class="string">"你的 Search Console API Token"</span>
+SITE_URL = <span class="string">"https://你的网站.com/"</span>
+URLS_TO_SUBMIT = [
+    <span class="string">"https://你的网站.com/产品页"</span>,
+]
+
+<span class="keyword">for</span> url <span class="keyword">in</span> URLS_TO_SUBMIT:
+    resp = requests.post(
+        <span class="string">f"https://www.googleapis.com/webmasters/v3/sites/{SITE_URL}/urlTestingTools/mobileFriendlyTest:run"</span>,
+        headers={<span class="string">"Authorization"</span>: <span class="string">f"Bearer {SC_ACCESS_TOKEN}"</span>},
+        json={<span class="string">"url"</span>: url}
+    )
+    <span class="func">print</span>(<span class="string">f"提交 {url}：{resp.status_code}"</span>)
+</div>
+</div>
+
+<!-- D12 -->
+<div class="day-card">
+  <div class="day-header">
+    <div class="day-badge" style="background:#e0f2fe;color:#0369a1">D12</div>
+    <div class="day-info">
+      <div class="day-title">周五 — 效果测量 + 优化迭代</div>
+      <div class="day-desc">用数据验证优化是否有效</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">等待 2-3 天后（Google 抓取需要时间），再次用 geo_tracker.py 搜索相关关键词，对比优化前后的引用变化<span class="tag tag-blue">效果验证</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">在 Perplexity 中手动搜索目标关键词，看 AI 的回答是否更多引用了你的目标页面（记录引用 URL 变化）</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">总结：哪些优化动作有效？哪些无效？记录下来，形成你自己的"GEO 优化 SOP"第一版<span class="tag tag-purple">重要产出</span></span>
+    </li>
+  </ul>
+  <div class="tip-box">
+    💡 <strong>注意</strong>：GEO 效果不会立竿见影，通常需要 1-2 周才能观察到引用变化。如果本周五来不及验证，把验证动作移到下周初。重点是养成"优化 → 测量 → 迭代"的习惯。
+  </div>
+</div>
+
+<!-- Weekend -->
+<div class="day-card weekend">
+  <div class="day-header">
+    <div class="day-badge" style="background:#bae6fd;color:#0369a1">S</div>
+    <div class="day-info">
+      <div class="day-title">周末 — 接单准备 + 复盘</div>
+      <div class="day-desc">把学到的东西转化为可售卖的服务</div>
+    </div>
+  </div>
+  <ul class="task-list">
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">整理本周学习笔记，写一份"GEO 优化服务说明书"（200 字以内），说明你能帮客户做什么、预期效果、交付物</span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">在猪八戒/淘宝服务市场搜索"GEO 优化"服务，看别人怎么写服务描述、怎么定价——这是你接下来要竞争的市场<span class="tag tag-amber">市场调研</span></span>
+    </li>
+    <li class="task-item">
+      <input type="checkbox" class="task-checkbox" onchange="updateProgress()">
+      <span class="task-label">回顾两周学习：你现在能不能给一个电商卖家客户讲清楚"为什么要做 GEO"？能不能现场演示一次 Perplexity 搜索？</span>
+    </li>
+  </ul>
+</div>
+
+<div class="next-week">
+  <strong>📅 第三周预告：客户沟通 + 首单交付</strong><br>
+  第三周将聚焦：如何向客户推销 GEO 服务、如何做 GEO 审计报告（交付物）、
+  如何在 Upwork 上写出高转化 Proposal。如果你已完成本周所有任务，
+  可以提前准备：找 1-2 个潜在客户（朋友开的网店优先），
+  主动提出"免费帮你做一次 GEO 诊断"来积累案例。
+</div>
+
+<script>
+function updateProgress() {
+  const all = document.querySelectorAll('.task-checkbox');
+  const done = document.querySelectorAll('.task-checkbox:checked');
+  const total = all.length;
+  const count = done.length;
+  const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = count;
+  document.getElementById('progressTotal').textContent = total;
+
+  localStorage.setItem('geo-week2-progress', JSON.stringify(
+    Array.from(all).map(cb => cb.checked)
+  ));
+}
+
+(function restoreProgress() {
+  const saved = JSON.parse(localStorage.getItem('geo-week2-progress') || '[]');
+  const all = document.querySelectorAll('.task-checkbox');
+  if (saved.length === all.length) {
+    all.forEach((cb, i) => { cb.checked = saved[i]; });
+  }
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>

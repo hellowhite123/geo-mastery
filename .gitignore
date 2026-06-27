@@ -12,6 +12,14 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
+# 临时/构建文件
+GEO项目文件.zip
+build_email.py
+build_emails.py
+email_body*.txt
+email_*_params.json
+zip_b64.txt
+
 # IDE
 .vscode/
 .idea/
